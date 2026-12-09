@@ -41,6 +41,7 @@ import type {
   ServerToClientEvents,
 } from './src/game/networkProtocol';
 import { calculateGrenadeBlastDamage, checkMatchWinner } from './src/game/rules';
+import { countryFromHeaders, normalizeDevice, StatsTracker, statsTokenMatches } from './stats';
 import type { DifficultyId, MapId, MatchSummary, TeamId } from './src/game/types';
 
 interface ServerMember extends RoomMemberState {
@@ -82,6 +83,7 @@ interface ServerRoom extends Omit<RoomLobbyState, 'members'> {
 }
 
 const rooms = new Map<string, ServerRoom>();
+const stats = new StatsTracker();
 const MAX_ROOMS = 500;
 const ROOM_IDLE_MS = 10 * 60 * 1000;
 const VALID_DIFFICULTIES = new Set<DifficultyId>(['recruta', 'tatico', 'veterano']);
@@ -482,6 +484,93 @@ async function startServer() {
   });
   app.use('/api', httpRateLimit(300, 60_000));
 
+  // --- Estatísticas privadas (visitas/online/salas) ---
+  // POST público e anónimo (1x por sessão no cliente); GET só com
+  // STATS_TOKEN (Bearer ou x-stats-token). Sem IPs guardados: o país
+  // vem apenas de headers do proxy/CDN quando existem.
+  app.post('/api/stats/visit', httpRateLimit(30, 60_000), (req, res) => {
+    stats.recordVisit({
+      visitorId: req.body?.visitorId,
+      device: normalizeDevice(req.body?.device, req.headers['user-agent']),
+      country: countryFromHeaders(req.headers as Record<string, unknown>),
+      referrerHost: req.body?.referrerHost,
+    });
+    res.status(204).end();
+  });
+
+  app.get('/api/stats', httpRateLimit(60, 60_000), (req, res) => {
+    const expected = process.env.STATS_TOKEN;
+    if (!expected || expected.length < 12) {
+      res.status(503).json({ error: 'Estatísticas não configuradas: define STATS_TOKEN no servidor.' });
+      return;
+    }
+    const auth = String(req.headers.authorization || '');
+    const provided = auth.startsWith('Bearer ') ? auth.slice(7) : req.headers['x-stats-token'];
+    if (!statsTokenMatches(provided, expected)) {
+      res.status(401).json({ error: 'Token inválido.' });
+      return;
+    }
+    const all = [...rooms.values()];
+    res.json(
+      stats.snapshot({
+        total: all.length,
+        waiting: all.filter((r) => r.status === 'waiting').length,
+        playing: all.filter((r) => r.status === 'playing').length,
+        public: all.filter((r) => r.visibility === 'public').length,
+        private: all.filter((r) => r.visibility !== 'public').length,
+        playersConnected: all.reduce((sum, r) => sum + r.members.filter((m) => m.connected).length, 0),
+      }),
+    );
+  });
+
+  // Painel simples: pede o token, guarda só na sessão do browser e lê
+  // /api/stats. Sem token válido não mostra números nenhuns.
+  app.get('/admin/stats', (_req, res) => {
+    res.setHeader('cache-control', 'no-store');
+    res.type('html').send(`<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strike War Team 2 Beta — Estatísticas</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b0d12;color:#f1f5f9;margin:0;padding:20px}
+main{max-width:760px;margin:auto}h1{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:#151a24;border:1px solid #263044;border-radius:12px;padding:14px}.card b{font-size:28px;display:block}
+.card span{color:#94a3b8;font-size:13px}input,button{padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f1f5f9}
+button{background:#2563eb;border:0;cursor:pointer}pre{white-space:pre-wrap;background:#0f172a;padding:12px;border-radius:12px;overflow:auto}
+small{color:#94a3b8}</style></head><body><main>
+<h1>📊 Strike War Team 2 Beta — Estatísticas</h1>
+<p><input id="token" type="password" placeholder="STATS_TOKEN" autocomplete="off">
+<button id="load">Ver</button></p><p id="msg"><small>Contadores desde que o servidor acordou. Sem IPs guardados.</small></p>
+<div class="grid" id="cards"></div><pre id="raw"></pre></main>
+<script>
+var tokenEl=document.getElementById('token');
+tokenEl.value=sessionStorage.getItem('swt2-stats-token')||'';
+function card(label,value){return '<div class="card"><b>'+value+'</b><span>'+label+'</span></div>';}
+function load(){
+  var token=tokenEl.value.trim(); if(!token)return;
+  sessionStorage.setItem('swt2-stats-token',token);
+  fetch('/api/stats',{headers:{authorization:'Bearer '+token}}).then(function(r){
+    return r.json().then(function(data){return {ok:r.ok,data:data};});
+  }).then(function(result){
+    var msg=document.getElementById('msg');
+    if(!result.ok){msg.textContent=result.data.error||'Erro.';return;}
+    var d=result.data;
+    msg.textContent='Desde '+new Date(d.since).toLocaleString('pt-PT')+' · '+d.note;
+    document.getElementById('cards').innerHTML=
+      card('Visitas',d.visits.total)+card('Visitas hoje',d.visits.today)+
+      card('Visitantes únicos',d.visits.uniqueVisitors)+card('Novos',d.visits.newVisitors)+
+      card('Visitas repetidas',d.visits.returningVisits)+card('Online agora (sockets)',d.online.socketsNow)+
+      card('Pico online',d.online.socketsPeak)+card('Jogadores em salas',d.online.playersInRoomsConnected)+
+      card('Salas agora',d.rooms.now)+card('Salas a jogar',d.rooms.playing)+
+      card('Salas criadas',d.rooms.createdTotal)+card('Partidas começadas',d.rooms.matchesStartedTotal);
+    document.getElementById('raw').textContent=JSON.stringify(d,null,2);
+  }).catch(function(){document.getElementById('msg').textContent='Falha de rede.';});
+}
+document.getElementById('load').addEventListener('click',load);
+if(tokenEl.value)load();
+setInterval(function(){if(tokenEl.value)load();},30000);
+</script></body></html>`);
+  });
+
   const server = http.createServer(app);
   const io = new Server<ClientToServerEvents, ServerToClientEvents>(server, {
     path: '/socket.io/',
@@ -590,6 +679,7 @@ async function startServer() {
   }
 
   function startRoomMatch(room: ServerRoom): void {
+    stats.matchStarted();
     stopRoomTimer(room);
     for (const request of room.joinRequests) {
       if (request.status === 'pending') request.status = 'expired';
@@ -705,6 +795,7 @@ async function startServer() {
       lastActivityAt: Date.now(),
     };
     rooms.set(code, room);
+    stats.roomCreated();
     res.json({ room: serializeRoom(room), memberId, memberToken });
   });
 
@@ -1028,6 +1119,8 @@ async function startServer() {
   });
 
   io.on('connection', (socket) => {
+    stats.socketConnected();
+    socket.on('disconnect', () => stats.socketDisconnected());
     let boundRoomCode = '';
     let boundMemberId = '';
 

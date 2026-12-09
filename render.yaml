@@ -2,11 +2,9 @@
 # Um único Web Service serve o jogo (dist/) e o servidor online
 # (Express + Socket.io) na mesma origem: sem CORS entre jogo e servidor,
 # o PWA instala a partir da página HTTPS e as salas funcionam no mesmo domínio.
-# Plano free: dormiria após ~15 min sem tráfego; o workflow
-# .github/workflows/keep-alive.yml faz ping a /healthz a cada 10 min
-# (ativar a variável APP_URL no GitHub após o primeiro deploy).
-# Manter este como o único Web Service free do workspace: as 750 h/mês
-# são partilhadas e um serviço acordado 24/7 usa quase todas.
+# Plano free: dorme após ~15 min sem tráfego e acorda no primeiro acesso
+# (~30-60 s). Decisão do João: SEM keep-alive, para poupar as 750 h/mês
+# enquanto há poucos jogadores (só gasta horas acordado com uso).
 services:
   - type: web
     name: strike-war-team-2-beta
@@ -16,7 +14,8 @@ services:
     branch: main
     # --include=dev: o build precisa de vite/esbuild/typescript (devDependencies)
     # mesmo com NODE_ENV=production.
-    buildCommand: npm install --include=dev && npm run build
+    # --legacy-peer-deps: vite@8 pede esbuild ^0.27||^0.28 e o projeto fixa ^0.25.
+    buildCommand: npm install --include=dev --legacy-peer-deps && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
     autoDeploy: true
@@ -32,6 +31,10 @@ services:
       # Sem ela, o jogo e o online funcionam na mesma. O Render pede o valor
       # no dashboard ao criar o Blueprint (sync: false = não vai no git).
       - key: GEMINI_API_KEY
+        sync: false
+      # Token do painel de estatísticas (/admin/stats e /api/stats).
+      # Definir no dashboard do Render (mín. 12 caracteres); nunca no git.
+      - key: STATS_TOKEN
         sync: false
       # PORT é injetado pelo Render — não definir aqui.
       # CORS_ORIGIN só é preciso se o jogo for servido de outro domínio;

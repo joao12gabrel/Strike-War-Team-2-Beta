@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "bun test src/game/rules.test.ts src/game/loadingProgress.test.ts && tsx --test server.online.test.ts"
+    "test": "bun test src/game/rules.test.ts src/game/loadingProgress.test.ts && tsx --test server.online.test.ts stats.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",
