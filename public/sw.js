@@ -8,7 +8,8 @@
  *    cache-first. O nome muda a cada build, por isso nunca servem conteúdo
  *    velho com nome novo; builds novos descarregam os ficheiros novos.
  *  - Manifest/ícones/screenshots e fontes Google: stale-while-revalidate.
- *  - socket.io / API / pedidos não-GET: nunca intercetados (online intacto).
+ *  - socket.io / API / admin / pedidos não-GET: nunca intercetados
+ *    (online e painel de estatísticas intactos).
  *
  * No install, descobre os assets do build atual a partir do index.html e do
  * bundle JS e guarda-os todos: assim basta UMA visita com rede para o jogo
@@ -18,7 +19,7 @@
  * Subir a versão do CACHE só se esta estratégia mudar; o conteúdo do jogo
  * versiona-se sozinho pelos hashes.
  */
-const CACHE = 'strike-war-team-2-beta-v1';
+const CACHE = 'strike-war-team-2-beta-v2';
 const MAX_ENTRIES = 120;
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('./index.html', SCOPE).href;
@@ -202,8 +203,13 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || request.headers.has('range')) return;
   const url = new URL(request.url);
-  // Online (salas com amigos) e API: nunca passar pela cache.
-  if (url.pathname.includes('/socket.io/') || url.pathname.includes('/api/')) return;
+  // Online (salas com amigos), API e painel admin: nunca passar pela cache
+  // nem cair no fallback de navegação do jogo (ex.: /admin/stats).
+  if (
+    url.pathname.includes('/socket.io/') ||
+    url.pathname.includes('/api/') ||
+    url.pathname.includes('/admin/')
+  ) return;
   if (request.mode === 'navigate') {
     if (url.origin === self.location.origin) event.respondWith(networkFirstNavigation(event));
     return;
