@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Strike War Team 2 Beta</title>
+    <meta name="description" content="Shooter tático 3D 4v4 Azul vs Vermelho no bairro ao entardecer para telemóvel e PC." />
+    <meta property="og:title" content="Strike War Team 2 Beta" />
+    <meta property="og:description" content="Shooter tático 3D 4v4 Azul vs Vermelho no bairro ao entardecer para telemóvel e PC." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="color-scheme" content="dark" />
+    <!-- PWA instalável (caminhos relativos: funciona na raiz, em subpasta
+         e na dist estática; ver docs/APP-INSTALAVEL-APK.md) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <meta property="og:image" content="./icons/icon-512.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Strike War 2 Beta" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="msapplication-TileColor" content="#0b0d12" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fontes sem bloquear o primeiro ecrã: em Android com rede lenta, o
+         stylesheet bloqueante deixava o ecrã vazio/preto antes do menu.
+         Carrega em segundo plano e troca quando chegar (display=swap). -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    </noscript>
+    <!-- Sem splash/loading ao abrir: o menu aparece direto quando o
+         bundle monta. O único loading é o de entrada na partida
+         (JOGAR/SOBREVIVER), no React. Só o fundo escuro base aqui
+         para não haver flash branco antes do primeiro frame. -->
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; background: #0b0d12; overflow: hidden; }
+    </style>
+  </head>
+  <body data-state="title" class="bg-[#0b0d12] text-slate-100 overflow-hidden select-none">
+    <div id="root"></div>
+    <noscript>
+      <p style="position:fixed;inset:auto 16px 16px 16px;color:#f1f5f9;font-family:system-ui,sans-serif">
+        Strike War Team 2 Beta precisa de JavaScript ativo para jogar.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Service worker da PWA (offline contra bots). Guardas deliberadas:
+      //  - só em contexto seguro (HTTPS/localhost) e página de topo: dentro
+      //    de um iframe embutido (ex.: espaço Muse) não regista, para não
+      //    interferir com a cache/atualizações desse espaço;
+      //  - nunca em dev do Vite (bundle servido de /src/): sem HMR partido;
+      //  - "?nosw" é a válvula de escape: desregista o SW e limpa a cache.
+      // Sem reload forçado a meio de uma partida: a versão nova entra no
+      // próximo arranque (a navegação do SW é network-first).
+      (function () {
+        if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+        try {
+          if (window.self !== window.top) return;
+        } catch (e) {
+          return;
+        }
+        if (new URLSearchParams(location.search).has('nosw')) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) { r.unregister(); });
+          }).catch(function () {});
+          if ('caches' in window) {
+            caches.keys().then(function (names) {
+              names.forEach(function (n) {
+                if (n.indexOf('strike-war-team-') === 0) caches.delete(n);
+              });
+            }).catch(function () {});
+          }
+          return;
+        }
+        var bundle = document.querySelector('script[type="module"][src]');
+        if (bundle && bundle.getAttribute('src').indexOf('/src/') !== -1) return;
+        var register = function () {
+          navigator.serviceWorker.register('./sw.js').then(function (reg) {
+            document.addEventListener('visibilitychange', function () {
+              if (document.visibilityState === 'visible') reg.update().catch(function () {});
+            });
+          }).catch(function () { /* sem SW o jogo continua online na mesma */ });
+        };
+        // Depois do load, para não competir com o download do jogo.
+        if (document.readyState === 'complete') register();
+        else window.addEventListener('load', register, { once: true });
+      })();
+    </script>
+  </body>
+</html>

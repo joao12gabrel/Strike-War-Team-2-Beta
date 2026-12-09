@@ -1,0 +1,6 @@
+{
+  "name": "Strike War Team 2 Beta",
+  "description": "Shooter tático 3D 4v4 Azul vs Vermelho no bairro ao entardecer para telemóvel e PC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

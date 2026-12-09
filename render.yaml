@@ -1,0 +1,38 @@
+# Strike War Team 2 Beta — deploy grátis no Render (Blueprint).
+# Um único Web Service serve o jogo (dist/) e o servidor online
+# (Express + Socket.io) na mesma origem: sem CORS entre jogo e servidor,
+# o PWA instala a partir da página HTTPS e as salas funcionam no mesmo domínio.
+# Plano free: dormiria após ~15 min sem tráfego; o workflow
+# .github/workflows/keep-alive.yml faz ping a /healthz a cada 10 min
+# (ativar a variável APP_URL no GitHub após o primeiro deploy).
+# Manter este como o único Web Service free do workspace: as 750 h/mês
+# são partilhadas e um serviço acordado 24/7 usa quase todas.
+services:
+  - type: web
+    name: strike-war-team-2-beta
+    runtime: node
+    plan: free
+    region: frankfurt # região europeia mais perto de Portugal
+    branch: main
+    # --include=dev: o build precisa de vite/esbuild/typescript (devDependencies)
+    # mesmo com NODE_ENV=production.
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Atrás do proxy do Render: req.ip real para os rate limits por jogador.
+      - key: TRUST_PROXY
+        value: "1"
+      # Opcional: só para a análise tática com Gemini (/api/tactical-review).
+      # Sem ela, o jogo e o online funcionam na mesma. O Render pede o valor
+      # no dashboard ao criar o Blueprint (sync: false = não vai no git).
+      - key: GEMINI_API_KEY
+        sync: false
+      # PORT é injetado pelo Render — não definir aqui.
+      # CORS_ORIGIN só é preciso se o jogo for servido de outro domínio;
+      # na mesma origem (este serviço) não é necessário.
