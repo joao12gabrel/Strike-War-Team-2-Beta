@@ -1,0 +1,17 @@
+STRIKE WAR TEAM — REFERÊNCIAS PARA RECRIAR O JOGO ORIGINAL
+
+Jogo original online (referência principal):
+https://muse.ai/s/jogo-de-tiros-vxz6xekmg3yxwxf/bcL8b2hPchacMQMrNybeSQzyy_sqnu4YC0L47baNaNE
+
+Imagens de referência neste pacote:
+- capa-strike-war-team.webp — identidade visual: soldados azuis vs vermelhos, bairro, túnel e ponte
+- menu-referencia.jpeg — menu do jogo (a versão final tem ainda menos texto)
+- hud-referencia.jpeg — HUD em jogo (a versão final tem o centro do ecrã livre e botões sem sobreposições)
+
+PROMPT PARA COLAR NO GOOGLE AI STUDIO (com o HTML leve e as imagens anexadas):
+
+Recria e melhora o jogo das referências em anexo, exatamente com a mesma essência do original Strike War Team. É um shooter para telemóvel e PC no navegador, estilo CS:GO/GTA, equipa azul vs vermelha, 4v4 contra bots, interface em português de Portugal. Não inventes multiplayer.
+
+Mantém obrigatoriamente: bairro ao entardecer com casas que dá para entrar, carros, caixas, cobertura, túnel que atravessa o mapa e ponte com rampas e passagem por baixo; soldados táticos azuis e vermelhos articulados; correr/saltar/agachar com joystick no telemóvel, sem botão de correr; mira por clique que fica ligada até clicar outra vez; inclinar estilo GTA junto a paredes, carros e caixas; 3 armas (automática, caçadeira, AWP) com roda estilo GTA V; granadas infinitas com força e arco; munição infinita, carregadores de 30 a 60 balas, recarregamento animado; sons realistas com distância (perto alto e nítido, longe baixo, abafado e com eco); passos diferentes a andar e a correr; bots inteligentes com memória que saem das bases, avançam, flanqueiam, usam túnel e ponte, atacam também o jogador e falam por rádio em português; menu simples estilo GTA com pouco texto e câmara do mapa ao fundo, nunca mostrando menu antigo ao abrir; centro do ecrã livre e HUD compacto.
+
+Usa HTML/CSS/JavaScript + Three.js por CDN e soldados modelados em código, para o ficheiro ficar leve. Melhora desempenho no telemóvel, controlos, IA, colisões, animações, sons e visual sem simplificar nem remover funcionalidades. Entrega o ficheiro completo e uma checklist de teste no telemóvel.
