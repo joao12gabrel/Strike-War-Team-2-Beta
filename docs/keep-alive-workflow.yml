@@ -1,0 +1,67 @@
+name: Keep Render awake
+
+# Mantém o único Web Service free do Render acordado com um pedido leve
+# a /healthz a cada 10 minutos (o Render adormece após ~15 min sem tráfego).
+#
+# Configuração obrigatória depois do primeiro deploy no Render:
+# GitHub → Settings → Secrets and variables → Actions → Variables →
+# New repository variable:
+#   Name:  APP_URL
+#   Value: https://strike-war-team-2-beta.onrender.com
+# (usar o URL real mostrado pelo Render, sem caminho no fim).
+#
+# Sem APP_URL, o workflow termina com um aviso e não faz ping a nenhum
+# endereço presumido. Os agendamentos do GitHub podem atrasar alguns
+# minutos; para redundância, ver a alternativa cron-job.org em
+# docs/DEPLOY-RENDER.md.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: none
+
+concurrency:
+  group: render-keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    name: Ping /healthz
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping Render health check
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "${APP_URL:-}" ]; then
+            echo "::warning::APP_URL não está definida. Define a variável do repositório com o URL HTTPS real do Render para ativar o keep-alive."
+            exit 0
+          fi
+
+          app_url="${APP_URL%/}"
+          case "$app_url" in
+            https://*) ;;
+            *)
+              echo "::error::APP_URL deve ser um URL HTTPS, por exemplo https://strike-war-team-2-beta.onrender.com"
+              exit 1
+              ;;
+          esac
+
+          echo "A acordar/manter acordado: ${app_url}/healthz"
+          curl --fail --silent --show-error \
+            --location \
+            --connect-timeout 15 \
+            --max-time 90 \
+            --retry 2 \
+            --retry-delay 10 \
+            --retry-all-errors \
+            "${app_url}/healthz"
+          echo
+          echo "Keep-alive OK."

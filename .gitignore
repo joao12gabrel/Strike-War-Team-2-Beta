@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+dist-server/
+
+# Temporários locais / metadados de geração com URLs assinadas
+__pycache__/
+*.pyc
+*.blend1
+media-generation-*.json

@@ -1,0 +1,4455 @@
+{
+ "meta": {
+  "source": "docs/blender/variantes.blend",
+  "characters": 11,
+  "factions": 3
+ },
+ "characters": {
+  "operador_alpha": {
+   "label": "Vasco \"Alpha\" — ASSALTO",
+   "accentHex": 3900150,
+   "skinHex": 14067072,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "palette": {},
+   "hidePrefixes": [],
+   "extraParts": [
+    {
+     "name": "var_bracadeira_esq",
+     "kind": "cylinder",
+     "role": "accent",
+     "position": [
+      0.3,
+      1.33,
+      0.045
+     ],
+     "rotation": [
+      0.4189,
+      0.0,
+      -0.3142
+     ],
+     "size": [
+      0.082,
+      0.082,
+      0.05
+     ]
+    },
+    {
+     "name": "var_bracadeira_dir",
+     "kind": "cylinder",
+     "role": "accent",
+     "position": [
+      -0.305,
+      1.36,
+      0.01
+     ],
+     "rotation": [
+      0.1396,
+      0.0,
+      0.2443
+     ],
+     "size": [
+      0.082,
+      0.082,
+      0.05
+     ]
+    },
+    {
+     "name": "var_lanterna_ombro",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.19,
+      1.5,
+      0.12
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.045,
+      0.045,
+      0.07
+     ],
+     "bevel": 0.01
+    },
+    {
+     "name": "var_lanterna_ombro_lente",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      0.19,
+      1.5,
+      0.16
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.016,
+      0.016,
+      0.01
+     ]
+    }
+   ],
+   "extraTriangles": 372
+  },
+  "espectro_silva": {
+   "label": "Diogo \"Espectro\" — RECON",
+   "accentHex": 2278750,
+   "skinHex": 9263934,
+   "scale": [
+    0.96,
+    1.0,
+    0.96
+   ],
+   "palette": {
+    "uniform": 3029811,
+    "uniformDark": 2042404,
+    "vest": 2569516,
+    "helmet": 3029811,
+    "backpack": 2766380
+   },
+   "hidePrefixes": [
+    "capacete_",
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_capuz",
+     "kind": "sphere",
+     "role": "uniformDark",
+     "position": [
+      0.0,
+      1.665,
+      -0.045
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.128,
+      0.145,
+      0.13
+     ],
+     "colorHex": 2371881
+    },
+    {
+     "name": "var_capuz_aba",
+     "kind": "cylinder",
+     "role": "uniformDark",
+     "position": [
+      0.0,
+      1.545,
+      -0.02
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.125,
+      0.155,
+      0.09
+     ],
+     "colorHex": 2371881
+    },
+    {
+     "name": "var_capuz_cordao_esq",
+     "kind": "cylinder",
+     "role": "strap",
+     "position": [
+      0.055,
+      1.5,
+      0.085
+     ],
+     "rotation": [
+      0.1745,
+      0.0,
+      -0.1047
+     ],
+     "size": [
+      0.006,
+      0.006,
+      0.11
+     ]
+    },
+    {
+     "name": "var_capuz_cordao_dir",
+     "kind": "cylinder",
+     "role": "strap",
+     "position": [
+      -0.055,
+      1.5,
+      0.085
+     ],
+     "rotation": [
+      0.1745,
+      0.0,
+      0.1047
+     ],
+     "size": [
+      0.006,
+      0.006,
+      0.11
+     ]
+    },
+    {
+     "name": "var_supressor",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.3818,
+      1.2552,
+      0.7466
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.026,
+      0.026,
+      0.19
+     ]
+    },
+    {
+     "name": "var_supressor_anel",
+     "kind": "cylinder",
+     "role": "accent",
+     "position": [
+      0.4242,
+      1.2484,
+      0.7959
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.028,
+      0.028,
+      0.02
+     ]
+    },
+    {
+     "name": "var_ghillie_1",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.24,
+      1.5,
+      -0.05
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.4363
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_2",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.29,
+      1.42,
+      -0.1
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.6981
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    },
+    {
+     "name": "var_ghillie_3",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.24,
+      1.5,
+      -0.05
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.4363
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_4",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.29,
+      1.42,
+      -0.1
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.6981
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    },
+    {
+     "name": "var_ghillie_5",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.12,
+      1.56,
+      -0.28
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.2618
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_6",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.12,
+      1.56,
+      -0.28
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.2618
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    },
+    {
+     "name": "var_ghillie_7",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.2,
+      1.3,
+      -0.4
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.3491
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_8",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.2,
+      1.3,
+      -0.4
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.3491
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    },
+    {
+     "name": "var_oculos_noturnos",
+     "kind": "box",
+     "role": "visor",
+     "position": [
+      0.0,
+      1.672,
+      0.105
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.17,
+      0.06,
+      0.06
+     ],
+     "bevel": 0.018
+    },
+    {
+     "name": "var_lente_noturna_esq",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      0.045,
+      1.672,
+      0.14
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.024,
+      0.024,
+      0.012
+     ],
+     "colorHex": 4906624
+    },
+    {
+     "name": "var_lente_noturna_dir",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      -0.045,
+      1.672,
+      0.14
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.024,
+      0.024,
+      0.012
+     ],
+     "colorHex": 4906624
+    }
+   ],
+   "extraTriangles": 1716
+  },
+  "sentinela_kosta": {
+   "label": "Helena \"Sentinela\" — ATIRADORA",
+   "accentHex": 16096779,
+   "skinHex": 15253150,
+   "scale": [
+    0.95,
+    1.02,
+    0.95
+   ],
+   "palette": {
+    "uniform": 4866612,
+    "vest": 4077612,
+    "helmet": 5590074
+   },
+   "hidePrefixes": [],
+   "extraParts": [
+    {
+     "name": "var_visor_banda",
+     "kind": "box",
+     "role": "visor",
+     "position": [
+      0.0,
+      1.672,
+      0.1
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.185,
+      0.062,
+      0.055
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_visor_lente",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.672,
+      0.13
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.165,
+      0.04,
+      0.014
+     ],
+     "colorHex": 16498468,
+     "bevel": 0.006
+    },
+    {
+     "name": "var_visor_lateral_esq",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_visor_lateral_dir",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_cano_longo",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.4144,
+      1.25,
+      0.7845
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.011,
+      0.012,
+      0.3
+     ]
+    },
+    {
+     "name": "var_freio_boca",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.5187,
+      1.2332,
+      0.9058
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.02,
+      0.02,
+      0.055
+     ]
+    },
+    {
+     "name": "var_mira_tubo",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.062,
+      1.425,
+      0.375
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.03,
+      0.034,
+      0.17
+     ]
+    },
+    {
+     "name": "var_mira_objetiva",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.1,
+      1.419,
+      0.42
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.042,
+      0.036,
+      0.05
+     ]
+    },
+    {
+     "name": "var_mira_lente",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      0.118,
+      1.416,
+      0.44
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.03,
+      0.012
+     ]
+    },
+    {
+     "name": "var_mira_torre",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.055,
+      1.465,
+      0.365
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.035
+     ]
+    },
+    {
+     "name": "var_bipe_esq",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.285,
+      1.14,
+      0.66
+     ],
+     "rotation": [
+      0.3142,
+      0.0,
+      0.4189
+     ],
+     "size": [
+      0.008,
+      0.008,
+      0.24
+     ]
+    },
+    {
+     "name": "var_bipe_dir",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.195,
+      1.14,
+      0.66
+     ],
+     "rotation": [
+      0.3142,
+      0.0,
+      -0.4189
+     ],
+     "size": [
+      0.008,
+      0.008,
+      0.24
+     ]
+    },
+    {
+     "name": "var_telmetro",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.15,
+      1.66,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.04,
+      0.07,
+      0.1
+     ],
+     "bevel": 0.012
+    },
+    {
+     "name": "var_telmetro_lente",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      0.15,
+      1.66,
+      0.115
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.01
+     ]
+    },
+    {
+     "name": "var_bolsa_municao",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.23,
+      1.02,
+      0.1
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.08,
+      0.16,
+      0.12
+     ],
+     "bevel": 0.025
+    }
+   ],
+   "extraTriangles": 1320
+  },
+  "nomada_vega": {
+   "label": "Mateus \"Nómada\" — BREACHER",
+   "accentHex": 15680580,
+   "skinHex": 7029290,
+   "scale": [
+    1.04,
+    0.99,
+    1.04
+   ],
+   "palette": {
+    "uniform": 4863536,
+    "vest": 3877928,
+    "helmet": 4863536
+   },
+   "hidePrefixes": [
+    "capacete_",
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_mascara",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.0,
+      1.6,
+      0.085
+     ],
+     "rotation": [
+      0.1047,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.17,
+      0.07
+     ],
+     "colorHex": 2303790,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_mascara_filtro_esq",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.052,
+      1.555,
+      0.125
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.026,
+      0.026,
+      0.035
+     ]
+    },
+    {
+     "name": "var_mascara_filtro_dir",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.052,
+      1.555,
+      0.125
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.026,
+      0.026,
+      0.035
+     ]
+    },
+    {
+     "name": "var_mascara_risco",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.645,
+      0.122
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.07,
+      0.012
+     ]
+    },
+    {
+     "name": "var_placa_peito",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.0,
+      1.335,
+      0.2
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.045
+     ],
+     "bevel": 0.03
+    },
+    {
+     "name": "var_placa_peito_risco",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.44,
+      0.226
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.025,
+      0.012
+     ]
+    },
+    {
+     "name": "var_placa_abdomen",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.0,
+      1.13,
+      0.175
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.26,
+      0.16,
+      0.04
+     ],
+     "bevel": 0.025
+    },
+    {
+     "name": "var_pe_de_cabra",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.17,
+      1.28,
+      -0.42
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.2443
+     ],
+     "size": [
+      0.014,
+      0.014,
+      0.5
+     ]
+    },
+    {
+     "name": "var_pe_de_cabra_ponta",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.11,
+      1.52,
+      -0.42
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.5236
+     ],
+     "size": [
+      0.09,
+      0.03,
+      0.03
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_carga_breach",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.15,
+      1.18,
+      -0.42
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.16,
+      0.22,
+      0.05
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_carga_breach_risco",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.15,
+      1.18,
+      -0.45
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.12,
+      0.03,
+      0.012
+     ]
+    },
+    {
+     "name": "var_cano_curto",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.3557,
+      1.2594,
+      0.7163
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.024,
+      0.026,
+      0.12
+     ]
+    }
+   ],
+   "extraTriangles": 1056
+  },
+  "fantasma_zero": {
+   "label": "Unidade \"Zero\" — ELITE OPS",
+   "accentHex": 440020,
+   "skinHex": 3359061,
+   "scale": [
+    1.05,
+    1.03,
+    1.05
+   ],
+   "palette": {
+    "uniform": 2304822,
+    "uniformDark": 1514790,
+    "vest": 1844271,
+    "helmet": 2765890,
+    "pad": 3752783,
+    "backpack": 1844271
+   },
+   "hidePrefixes": [
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_visor_banda",
+     "kind": "box",
+     "role": "visor",
+     "position": [
+      0.0,
+      1.672,
+      0.1
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.185,
+      0.062,
+      0.055
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_visor_lente",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.672,
+      0.13
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.165,
+      0.04,
+      0.014
+     ],
+     "colorHex": 2282478,
+     "bevel": 0.006
+    },
+    {
+     "name": "var_visor_lateral_esq",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_visor_lateral_dir",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_nucleo_peito",
+     "kind": "cylinder",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.34,
+      0.215
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.045,
+      0.045,
+      0.025
+     ]
+    },
+    {
+     "name": "var_nucleo_anel",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.0,
+      1.34,
+      0.205
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.062,
+      0.062,
+      0.02
+     ]
+    },
+    {
+     "name": "var_aleta_antena",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.0,
+      1.83,
+      -0.06
+     ],
+     "rotation": [
+      -0.2443,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.014,
+      0.11,
+      0.16
+     ],
+     "bevel": 0.006
+    },
+    {
+     "name": "var_aleta_luz",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.86,
+      -0.1
+     ],
+     "rotation": [
+      -0.2443,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.02,
+      0.05
+     ]
+    },
+    {
+     "name": "var_placa_braco_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.315,
+      1.27,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1745
+     ],
+     "size": [
+      0.045,
+      0.24,
+      0.14
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_placa_coxa_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.215,
+      0.75,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.04,
+      0.26,
+      0.15
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_luz_braco_esq",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.34,
+      1.32,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1745
+     ],
+     "size": [
+      0.012,
+      0.1,
+      0.025
+     ]
+    },
+    {
+     "name": "var_placa_braco_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.315,
+      1.27,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1745
+     ],
+     "size": [
+      0.045,
+      0.24,
+      0.14
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_placa_coxa_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.215,
+      0.75,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.04,
+      0.26,
+      0.15
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_luz_braco_dir",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      -0.34,
+      1.32,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1745
+     ],
+     "size": [
+      0.012,
+      0.1,
+      0.025
+     ]
+    },
+    {
+     "name": "var_ombreira_esq",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "colorHex": 3752783,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "colorHex": 3752783,
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_esq",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "name": "var_ombreira_dir",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      -0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "colorHex": 3752783,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "colorHex": 3752783,
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_dir",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    }
+   ],
+   "extraTriangles": 2040
+  },
+  "falcao_mendes": {
+   "label": "Inês \"Falcão\" — SNIPER",
+   "accentHex": 11032055,
+   "skinHex": 13208932,
+   "scale": [
+    0.93,
+    1.01,
+    0.93
+   ],
+   "palette": {
+    "uniform": 3817290,
+    "vest": 3093309
+   },
+   "hidePrefixes": [
+    "capacete_",
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_bone_copa",
+     "kind": "sphere",
+     "role": "uniform",
+     "position": [
+      0.0,
+      1.715,
+      -0.012
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.104,
+      0.075,
+      0.11
+     ],
+     "colorHex": 3093309
+    },
+    {
+     "name": "var_bone_pala",
+     "kind": "box",
+     "role": "uniformDark",
+     "position": [
+      0.0,
+      1.685,
+      0.145
+     ],
+     "rotation": [
+      0.1222,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.014,
+      0.11
+     ],
+     "colorHex": 3093309,
+     "bevel": 0.006
+    },
+    {
+     "name": "var_bone_patch",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.728,
+      0.093
+     ],
+     "rotation": [
+      -0.4189,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.055,
+      0.035,
+      0.012
+     ]
+    },
+    {
+     "name": "var_headset_esq",
+     "kind": "sphere",
+     "role": "pad",
+     "position": [
+      0.108,
+      1.625,
+      -0.005
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.055,
+      0.05
+     ]
+    },
+    {
+     "name": "var_headset_dir",
+     "kind": "sphere",
+     "role": "pad",
+     "position": [
+      -0.108,
+      1.625,
+      -0.005
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.055,
+      0.05
+     ]
+    },
+    {
+     "name": "var_headset_micro",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.085,
+      1.585,
+      0.075
+     ],
+     "rotation": [
+      1.0821,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.007,
+      0.007,
+      0.13
+     ]
+    },
+    {
+     "name": "var_cano_longo",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.4144,
+      1.25,
+      0.7845
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.011,
+      0.012,
+      0.3
+     ]
+    },
+    {
+     "name": "var_freio_boca",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.5187,
+      1.2332,
+      0.9058
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.02,
+      0.02,
+      0.055
+     ]
+    },
+    {
+     "name": "var_mira_tubo",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.062,
+      1.425,
+      0.375
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.03,
+      0.034,
+      0.17
+     ]
+    },
+    {
+     "name": "var_mira_objetiva",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.1,
+      1.419,
+      0.42
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.042,
+      0.036,
+      0.05
+     ]
+    },
+    {
+     "name": "var_mira_lente",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      0.118,
+      1.416,
+      0.44
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.03,
+      0.012
+     ]
+    },
+    {
+     "name": "var_mira_torre",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.055,
+      1.465,
+      0.365
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.035
+     ]
+    },
+    {
+     "name": "var_bipe_esq",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.285,
+      1.14,
+      0.66
+     ],
+     "rotation": [
+      0.3142,
+      0.0,
+      0.4189
+     ],
+     "size": [
+      0.008,
+      0.008,
+      0.24
+     ]
+    },
+    {
+     "name": "var_bipe_dir",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.195,
+      1.14,
+      0.66
+     ],
+     "rotation": [
+      0.3142,
+      0.0,
+      -0.4189
+     ],
+     "size": [
+      0.008,
+      0.008,
+      0.24
+     ]
+    },
+    {
+     "name": "var_ghillie_1",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.24,
+      1.5,
+      -0.05
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.4363
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_2",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.29,
+      1.42,
+      -0.1
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.6981
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    },
+    {
+     "name": "var_ghillie_3",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.24,
+      1.5,
+      -0.05
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.4363
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_4",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.29,
+      1.42,
+      -0.1
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.6981
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    },
+    {
+     "name": "var_ghillie_5",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.12,
+      1.56,
+      -0.28
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.2618
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_6",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.12,
+      1.56,
+      -0.28
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.2618
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    },
+    {
+     "name": "var_ghillie_7",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.2,
+      1.3,
+      -0.4
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      -0.3491
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 6056773
+    },
+    {
+     "name": "var_ghillie_8",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      -0.2,
+      1.3,
+      -0.4
+     ],
+     "rotation": [
+      0.2094,
+      0.0,
+      0.3491
+     ],
+     "size": [
+      0.035,
+      0.16,
+      0.012
+     ],
+     "colorHex": 4873530
+    }
+   ],
+   "extraTriangles": 2136
+  },
+  "muralha_rocha": {
+   "label": "Rui \"Muralha\" — SUPORTE",
+   "accentHex": 16347926,
+   "skinHex": 8014638,
+   "scale": [
+    1.13,
+    1.0,
+    1.13
+   ],
+   "palette": {
+    "uniform": 4866100,
+    "vest": 3814186,
+    "helmet": 5589562
+   },
+   "hidePrefixes": [],
+   "extraParts": [
+    {
+     "name": "var_ombreira_esq",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_esq",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "name": "var_ombreira_dir",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      -0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_dir",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "name": "var_placa_peito",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.0,
+      1.335,
+      0.2
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.045
+     ],
+     "bevel": 0.03
+    },
+    {
+     "name": "var_placa_peito_risco",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.44,
+      0.226
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.025,
+      0.012
+     ]
+    },
+    {
+     "name": "var_placa_abdomen",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.0,
+      1.13,
+      0.175
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.26,
+      0.16,
+      0.04
+     ],
+     "bevel": 0.025
+    },
+    {
+     "name": "var_bandoleira",
+     "kind": "box",
+     "role": "strap",
+     "position": [
+      0.01,
+      1.3,
+      0.205
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.09,
+      0.44,
+      0.03
+     ],
+     "bevel": 0.01
+    },
+    {
+     "name": "var_cartucho_1",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.1023,
+      1.1818,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_2",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.0408,
+      1.2606,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_3",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.0208,
+      1.3394,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_4",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.0823,
+      1.4182,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_tambor",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.045,
+      1.13,
+      0.345
+     ],
+     "rotation": [
+      1.5708,
+      0.7156,
+      0.0
+     ],
+     "size": [
+      0.085,
+      0.085,
+      0.055
+     ]
+    },
+    {
+     "name": "var_tambor_tampa",
+     "kind": "cylinder",
+     "role": "accent",
+     "position": [
+      0.045,
+      1.13,
+      0.375
+     ],
+     "rotation": [
+      1.5708,
+      0.7156,
+      0.0
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.012
+     ]
+    },
+    {
+     "name": "var_caixa_municoes_costas",
+     "kind": "box",
+     "role": "backpack",
+     "position": [
+      0.0,
+      1.02,
+      -0.42
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.3,
+      0.18,
+      0.1
+     ],
+     "bevel": 0.02
+    }
+   ],
+   "extraTriangles": 1476
+  },
+  "capitao_ramos": {
+   "label": "Capitão Ramos — COMANDO",
+   "accentHex": 2450411,
+   "skinHex": 11565650,
+   "scale": [
+    1.0,
+    1.02,
+    1.0
+   ],
+   "palette": {},
+   "hidePrefixes": [
+    "capacete_",
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_boina",
+     "kind": "sphere",
+     "role": "uniformDark",
+     "position": [
+      0.018,
+      1.745,
+      -0.005
+     ],
+     "rotation": [
+      0.0698,
+      0.0,
+      -0.1571
+     ],
+     "size": [
+      0.118,
+      0.045,
+      0.122
+     ],
+     "colorHex": 1981023
+    },
+    {
+     "name": "var_boina_banda",
+     "kind": "cylinder",
+     "role": "strap",
+     "position": [
+      0.0,
+      1.712,
+      -0.002
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.102,
+      0.104,
+      0.035
+     ]
+    },
+    {
+     "name": "var_boina_insignia",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.055,
+      1.735,
+      0.098
+     ],
+     "rotation": [
+      -0.3142,
+      0.4189,
+      0.0
+     ],
+     "size": [
+      0.035,
+      0.04,
+      0.012
+     ]
+    },
+    {
+     "name": "var_tablet_peito",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.1,
+      1.3,
+      0.205
+     ],
+     "rotation": [
+      -0.1396,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.11,
+      0.15,
+      0.02
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_tablet_ecra",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.1,
+      1.3,
+      0.218
+     ],
+     "rotation": [
+      -0.1396,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.13,
+      0.008
+     ]
+    },
+    {
+     "name": "var_divisa_1",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.115,
+      1.43,
+      0.2
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.016,
+      0.012
+     ]
+    },
+    {
+     "name": "var_divisa_2",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.115,
+      1.395,
+      0.2
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.016,
+      0.012
+     ]
+    },
+    {
+     "name": "var_divisa_3",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.115,
+      1.36,
+      0.2
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.016,
+      0.012
+     ]
+    },
+    {
+     "name": "var_antena_base",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.16,
+      1.52,
+      -0.3
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.05,
+      0.09,
+      0.05
+     ],
+     "bevel": 0.01
+    },
+    {
+     "name": "var_antena",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      -0.16,
+      1.82,
+      -0.3
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.003,
+      0.005,
+      0.55
+     ]
+    },
+    {
+     "name": "var_antena_ponta",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      -0.16,
+      2.1,
+      -0.3
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ]
+    }
+   ],
+   "extraTriangles": 1188
+  },
+  "sargento_lima": {
+   "label": "Sargento Lima — ASSALTO PESADO",
+   "accentHex": 14427686,
+   "skinHex": 6044198,
+   "scale": [
+    1.09,
+    1.0,
+    1.09
+   ],
+   "palette": {
+    "uniform": 4011062,
+    "vest": 3024938,
+    "helmet": 4011062
+   },
+   "hidePrefixes": [
+    "capacete_",
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_mascara",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.0,
+      1.6,
+      0.085
+     ],
+     "rotation": [
+      0.1047,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.17,
+      0.07
+     ],
+     "colorHex": 1842980,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_mascara_filtro_esq",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.052,
+      1.555,
+      0.125
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.026,
+      0.026,
+      0.035
+     ]
+    },
+    {
+     "name": "var_mascara_filtro_dir",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.052,
+      1.555,
+      0.125
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.026,
+      0.026,
+      0.035
+     ]
+    },
+    {
+     "name": "var_mascara_risco",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.645,
+      0.122
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.07,
+      0.012
+     ]
+    },
+    {
+     "name": "var_ombreira_esq",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_esq",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "name": "var_ombreira_dir",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      -0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_dir",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "name": "var_bandoleira",
+     "kind": "box",
+     "role": "strap",
+     "position": [
+      0.01,
+      1.3,
+      0.205
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.09,
+      0.44,
+      0.03
+     ],
+     "bevel": 0.01
+    },
+    {
+     "name": "var_cartucho_1",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.1023,
+      1.1818,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_2",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.0408,
+      1.2606,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_3",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.0208,
+      1.3394,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_4",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.0823,
+      1.4182,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_placa_peito",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.0,
+      1.335,
+      0.2
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.045
+     ],
+     "bevel": 0.03
+    },
+    {
+     "name": "var_placa_peito_risco",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.44,
+      0.226
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.025,
+      0.012
+     ]
+    },
+    {
+     "name": "var_placa_abdomen",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.0,
+      1.13,
+      0.175
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.26,
+      0.16,
+      0.04
+     ],
+     "bevel": 0.025
+    }
+   ],
+   "extraTriangles": 1584
+  },
+  "medica_costa": {
+   "label": "Marta \"Costa\" — MÉDICA DE COMBATE",
+   "accentHex": 1096065,
+   "skinHex": 14724234,
+   "scale": [
+    0.94,
+    0.99,
+    0.94
+   ],
+   "palette": {
+    "uniform": 4082250,
+    "vest": 15067115,
+    "backpack": 15067115,
+    "pouch": 10265519
+   },
+   "hidePrefixes": [
+    "capacete_",
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_bone_copa",
+     "kind": "sphere",
+     "role": "uniform",
+     "position": [
+      0.0,
+      1.715,
+      -0.012
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.104,
+      0.075,
+      0.11
+     ],
+     "colorHex": 15067115
+    },
+    {
+     "name": "var_bone_pala",
+     "kind": "box",
+     "role": "uniformDark",
+     "position": [
+      0.0,
+      1.685,
+      0.145
+     ],
+     "rotation": [
+      0.1222,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.014,
+      0.11
+     ],
+     "colorHex": 15067115,
+     "bevel": 0.006
+    },
+    {
+     "name": "var_bone_patch",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.728,
+      0.093
+     ],
+     "rotation": [
+      -0.4189,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.055,
+      0.035,
+      0.012
+     ]
+    },
+    {
+     "name": "var_headset_esq",
+     "kind": "sphere",
+     "role": "pad",
+     "position": [
+      0.108,
+      1.625,
+      -0.005
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.055,
+      0.05
+     ]
+    },
+    {
+     "name": "var_headset_dir",
+     "kind": "sphere",
+     "role": "pad",
+     "position": [
+      -0.108,
+      1.625,
+      -0.005
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.055,
+      0.05
+     ]
+    },
+    {
+     "name": "var_headset_micro",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.085,
+      1.585,
+      0.075
+     ],
+     "rotation": [
+      1.0821,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.007,
+      0.007,
+      0.13
+     ]
+    },
+    {
+     "name": "var_cruz_placa_peito",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.095,
+      1.36,
+      0.2
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.11,
+      0.11,
+      0.018
+     ],
+     "colorHex": 15987958,
+     "bevel": 0.01
+    },
+    {
+     "name": "var_cruz_peito_v",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.095,
+      1.36,
+      0.212
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.032,
+      0.085,
+      0.01
+     ],
+     "colorHex": 14427686
+    },
+    {
+     "name": "var_cruz_peito_h",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.095,
+      1.36,
+      0.212
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.085,
+      0.032,
+      0.01
+     ],
+     "colorHex": 14427686
+    },
+    {
+     "name": "var_cruz_placa_costas",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.32,
+      -0.425
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.018
+     ],
+     "colorHex": 15987958,
+     "bevel": 0.015
+    },
+    {
+     "name": "var_cruz_costas_v",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.32,
+      -0.438
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.055,
+      0.15,
+      0.01
+     ],
+     "colorHex": 14427686
+    },
+    {
+     "name": "var_cruz_costas_h",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.32,
+      -0.438
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.055,
+      0.01
+     ],
+     "colorHex": 14427686
+    },
+    {
+     "name": "var_bolsa_medica",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.24,
+      1.05,
+      -0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.2,
+      0.16
+     ],
+     "colorHex": 15987958,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_bolsa_medica_cruz",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.29,
+      1.08,
+      -0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.012,
+      0.09,
+      0.032
+     ],
+     "colorHex": 14427686
+    },
+    {
+     "name": "var_desfibrilhador",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.24,
+      1.12,
+      -0.18
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.08,
+      0.18,
+      0.14
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_desfibrilhador_luz",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      -0.285,
+      1.16,
+      -0.18
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.012,
+      0.04,
+      0.06
+     ],
+     "colorHex": 3462041
+    }
+   ],
+   "extraTriangles": 1848
+  },
+  "atirador_reis": {
+   "label": "Tomás \"Reis\" — MARKSMAN",
+   "accentHex": 15381256,
+   "skinHex": 10251082,
+   "scale": [
+    0.96,
+    1.03,
+    0.96
+   ],
+   "palette": {
+    "uniform": 4472890,
+    "vest": 3683374,
+    "helmet": 5130818
+   },
+   "hidePrefixes": [
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_visor_banda",
+     "kind": "box",
+     "role": "visor",
+     "position": [
+      0.0,
+      1.672,
+      0.1
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.185,
+      0.062,
+      0.055
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_visor_lente",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.672,
+      0.13
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.165,
+      0.04,
+      0.014
+     ],
+     "colorHex": 16638023,
+     "bevel": 0.006
+    },
+    {
+     "name": "var_visor_lateral_esq",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_visor_lateral_dir",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_cano_longo",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.4144,
+      1.25,
+      0.7845
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.011,
+      0.012,
+      0.3
+     ]
+    },
+    {
+     "name": "var_freio_boca",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.5187,
+      1.2332,
+      0.9058
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.02,
+      0.02,
+      0.055
+     ]
+    },
+    {
+     "name": "var_mira_tubo",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.062,
+      1.425,
+      0.375
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.03,
+      0.034,
+      0.17
+     ]
+    },
+    {
+     "name": "var_mira_objetiva",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.1,
+      1.419,
+      0.42
+     ],
+     "rotation": [
+      1.119,
+      0.5778,
+      -0.8863
+     ],
+     "size": [
+      0.042,
+      0.036,
+      0.05
+     ]
+    },
+    {
+     "name": "var_mira_lente",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      0.118,
+      1.416,
+      0.44
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.03,
+      0.012
+     ]
+    },
+    {
+     "name": "var_mira_torre",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.055,
+      1.465,
+      0.365
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.035
+     ]
+    },
+    {
+     "name": "var_bipe_esq",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.285,
+      1.14,
+      0.66
+     ],
+     "rotation": [
+      0.3142,
+      0.0,
+      0.4189
+     ],
+     "size": [
+      0.008,
+      0.008,
+      0.24
+     ]
+    },
+    {
+     "name": "var_bipe_dir",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      0.195,
+      1.14,
+      0.66
+     ],
+     "rotation": [
+      0.3142,
+      0.0,
+      -0.4189
+     ],
+     "size": [
+      0.008,
+      0.008,
+      0.24
+     ]
+    },
+    {
+     "name": "var_bolsa_municao",
+     "kind": "box",
+     "role": "pouch",
+     "position": [
+      0.23,
+      1.02,
+      0.1
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.08,
+      0.16,
+      0.12
+     ],
+     "bevel": 0.025
+    },
+    {
+     "name": "var_luva_tiro",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.13,
+      1.225,
+      0.47
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.06,
+      0.07
+     ],
+     "bevel": 0.02
+    }
+   ],
+   "extraTriangles": 1152
+  }
+ },
+ "factions": {
+  "humanos": {
+   "label": "Humanos — FORÇAS ESPECIAIS",
+   "accentHex": 3900150,
+   "skinHex": null,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "palette": {},
+   "hidePrefixes": [],
+   "extraParts": [
+    {
+     "name": "var_antena_base",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.16,
+      1.52,
+      -0.3
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.05,
+      0.09,
+      0.05
+     ],
+     "bevel": 0.01
+    },
+    {
+     "name": "var_antena",
+     "kind": "cylinder",
+     "role": "metalDark",
+     "position": [
+      -0.16,
+      1.82,
+      -0.3
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.003,
+      0.005,
+      0.55
+     ]
+    },
+    {
+     "name": "var_antena_ponta",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      -0.16,
+      2.1,
+      -0.3
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ]
+    },
+    {
+     "name": "var_fac_patch_peito",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.095,
+      1.47,
+      0.19
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.035,
+      0.012
+     ]
+    },
+    {
+     "name": "var_fac_radio_peito",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.17,
+      1.42,
+      0.17
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.06,
+      0.1,
+      0.045
+     ],
+     "bevel": 0.012
+    },
+    {
+     "name": "var_fac_radio_luz",
+     "kind": "sphere",
+     "role": "lens",
+     "position": [
+      -0.17,
+      1.455,
+      0.195
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.01,
+      0.01,
+      0.008
+     ],
+     "colorHex": 4906624
+    }
+   ],
+   "extraTriangles": 708
+  },
+  "cyborgs": {
+   "label": "Cyborgs — UNIDADE CIBERNÉTICA",
+   "accentHex": 440020,
+   "skinHex": null,
+   "scale": [
+    1.04,
+    1.02,
+    1.04
+   ],
+   "palette": {
+    "uniform": 2765112,
+    "uniformDark": 1975339,
+    "vest": 2304561,
+    "helmet": 3357765,
+    "pad": 4015696,
+    "backpack": 2304561,
+    "skin": 9081756
+   },
+   "hidePrefixes": [
+    "nvg_"
+   ],
+   "extraParts": [
+    {
+     "name": "var_visor_banda",
+     "kind": "box",
+     "role": "visor",
+     "position": [
+      0.0,
+      1.672,
+      0.1
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.185,
+      0.062,
+      0.055
+     ],
+     "bevel": 0.02
+    },
+    {
+     "name": "var_visor_lente",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.672,
+      0.13
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.165,
+      0.04,
+      0.014
+     ],
+     "colorHex": 2282478,
+     "bevel": 0.006
+    },
+    {
+     "name": "var_visor_lateral_esq",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_visor_lateral_dir",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      -0.115,
+      1.672,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.05,
+      0.12
+     ],
+     "bevel": 0.008
+    },
+    {
+     "name": "var_nucleo_peito",
+     "kind": "cylinder",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.34,
+      0.215
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.045,
+      0.045,
+      0.025
+     ]
+    },
+    {
+     "name": "var_nucleo_anel",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.0,
+      1.34,
+      0.205
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.062,
+      0.062,
+      0.02
+     ]
+    },
+    {
+     "name": "var_aleta_antena",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.0,
+      1.83,
+      -0.06
+     ],
+     "rotation": [
+      -0.2443,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.014,
+      0.11,
+      0.16
+     ],
+     "bevel": 0.006
+    },
+    {
+     "name": "var_aleta_luz",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.0,
+      1.86,
+      -0.1
+     ],
+     "rotation": [
+      -0.2443,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.02,
+      0.05
+     ]
+    },
+    {
+     "name": "var_placa_braco_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.315,
+      1.27,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1745
+     ],
+     "size": [
+      0.045,
+      0.24,
+      0.14
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_placa_coxa_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.215,
+      0.75,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.04,
+      0.26,
+      0.15
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_luz_braco_esq",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      0.34,
+      1.32,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1745
+     ],
+     "size": [
+      0.012,
+      0.1,
+      0.025
+     ]
+    },
+    {
+     "name": "var_placa_braco_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.315,
+      1.27,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1745
+     ],
+     "size": [
+      0.045,
+      0.24,
+      0.14
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_placa_coxa_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.215,
+      0.75,
+      0.03
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.04,
+      0.26,
+      0.15
+     ],
+     "bevel": 0.015
+    },
+    {
+     "name": "var_luz_braco_dir",
+     "kind": "box",
+     "role": "lens",
+     "position": [
+      -0.34,
+      1.32,
+      0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1745
+     ],
+     "size": [
+      0.012,
+      0.1,
+      0.025
+     ]
+    }
+   ],
+   "extraTriangles": 1392
+  },
+  "mercenarios": {
+   "label": "Mercenários — COMANDO SOMBRA",
+   "accentHex": 16096779,
+   "skinHex": null,
+   "scale": [
+    1.07,
+    1.0,
+    1.07
+   ],
+   "palette": {
+    "uniform": 4208686,
+    "uniformDark": 3024928,
+    "vest": 3485220,
+    "helmet": 4208686,
+    "backpack": 3485220
+   },
+   "hidePrefixes": [],
+   "extraParts": [
+    {
+     "name": "var_mascara",
+     "kind": "box",
+     "role": "metalDark",
+     "position": [
+      0.0,
+      1.6,
+      0.085
+     ],
+     "rotation": [
+      0.1047,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.17,
+      0.07
+     ],
+     "colorHex": 2761756,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_mascara_filtro_esq",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.052,
+      1.555,
+      0.125
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.026,
+      0.026,
+      0.035
+     ]
+    },
+    {
+     "name": "var_mascara_filtro_dir",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.052,
+      1.555,
+      0.125
+     ],
+     "rotation": [
+      1.5708,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.026,
+      0.026,
+      0.035
+     ]
+    },
+    {
+     "name": "var_mascara_risco",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.0,
+      1.645,
+      0.122
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.07,
+      0.012
+     ]
+    },
+    {
+     "name": "var_ombreira_esq",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "colorHex": 4866100,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_esq",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "colorHex": 4866100,
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_esq",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "name": "var_ombreira_dir",
+     "kind": "box",
+     "role": "pad",
+     "position": [
+      -0.262,
+      1.5,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.17,
+      0.09,
+      0.2
+     ],
+     "colorHex": 4866100,
+     "bevel": 0.03
+    },
+    {
+     "name": "var_ombreira_placa_dir",
+     "kind": "box",
+     "role": "metal",
+     "position": [
+      -0.285,
+      1.455,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.15,
+      0.05,
+      0.17
+     ],
+     "colorHex": 4866100,
+     "bevel": 0.02
+    },
+    {
+     "name": "var_ombreira_risco_dir",
+     "kind": "box",
+     "role": "accent",
+     "position": [
+      -0.3,
+      1.525,
+      0.06
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.1396
+     ],
+     "size": [
+      0.1,
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "name": "var_bandoleira",
+     "kind": "box",
+     "role": "strap",
+     "position": [
+      0.01,
+      1.3,
+      0.205
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.09,
+      0.44,
+      0.03
+     ],
+     "bevel": 0.01
+    },
+    {
+     "name": "var_cartucho_1",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.1023,
+      1.1818,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_2",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      0.0408,
+      1.2606,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_3",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.0208,
+      1.3394,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    },
+    {
+     "name": "var_cartucho_4",
+     "kind": "cylinder",
+     "role": "metal",
+     "position": [
+      -0.0823,
+      1.4182,
+      0.228
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.6632
+     ],
+     "size": [
+      0.013,
+      0.013,
+      0.055
+     ],
+     "colorHex": 13148746
+    }
+   ],
+   "extraTriangles": 1260
+  }
+ }
+}
