@@ -211,7 +211,7 @@ export interface ClientToServerEvents {
   'room:switch_team': (payload: { code: string; memberId: string; team: TeamId }) => void;
   'room:toggle_bots': (payload: { code: string; memberId: string; fillWithBots: boolean }) => void;
   'room:set_visibility': (payload: { code: string; memberId: string; visibility: RoomVisibility }) => void;
-  'room:start': (payload: { code: string; memberId: string }) => void;
+  'room:start': (payload: { code: string; memberId: string; memberToken?: string }) => void;
   'player:state': (payload: Omit<PlayerStatePacket, 'id'>) => void;
   'player:fire': (payload: Omit<FirePacket, 'shooterId' | 'shooterTeam'>) => void;
   'player:hit': (payload: Omit<HitPacket, 'attackerId'> & { overrideAttackerId?: string; overrideAttackerName?: string; overrideAttackerTeam?: TeamId }) => void;
@@ -333,8 +333,15 @@ export class SocketIORoomTransport implements MatchTransport {
   }
 
   startMatch(): void {
-    if (!this.socket || !this.roomCode || !this.memberId) return;
-    this.socket.emit('room:start', { code: this.roomCode, memberId: this.memberId });
+    if (!this.roomCode || !this.memberId) return;
+    const s = this.ensureSocket();
+    // Se o socket caiu (troca de app/separador), o emit fica em fila e o
+    // token permite ao servidor revincular mesmo se chegar antes do join.
+    s.emit('room:start', {
+      code: this.roomCode,
+      memberId: this.memberId,
+      memberToken: this.memberToken ?? undefined,
+    });
   }
 
   sendPlayerState(payload: Omit<PlayerStatePacket, 'id'>): void {

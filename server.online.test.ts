@@ -495,3 +495,46 @@ test('personagem personalizado grátis transfere; faca validada (longe recusa, c
   host.disconnect();
   guestSocket.disconnect();
 });
+
+test('regressão: anfitrião desliga e volta — continua anfitrião e inicia; start sem join com token funciona', async () => {
+  const created = await api('/api/rooms', { hostName: 'HOST', visibility: 'private' });
+  const code: string = created.json.room.code;
+  const hostId: string = created.json.memberId;
+  const hostToken: string = created.json.memberToken;
+  const guest = await api(`/api/rooms/${code}/join`, { name: 'GUEST' });
+  const guestId: string = guest.json.memberId;
+
+  const host = connect();
+  const guestSocket = connect();
+  await Promise.all([waitEvent(host, 'connect'), waitEvent(guestSocket, 'connect')]);
+  host.emit('room:join', { code, memberId: hostId, memberToken: hostToken });
+  guestSocket.emit('room:join', { code, memberId: guestId, memberToken: guest.json.memberToken });
+  await sleep(250);
+
+  // Convidado a tentar iniciar recebe erro visível (antes: silêncio).
+  const guestErr = waitEvent(guestSocket, 'room:error');
+  guestSocket.emit('room:start', { code, memberId: guestId, memberToken: guest.json.memberToken });
+  assert.match((await guestErr).message, /anfitrião/);
+
+  // Anfitrião troca de app: socket cai. Não perde o lugar nem o host.
+  host.disconnect();
+  await sleep(400);
+  let room = (await api(`/api/rooms/${code}`)).json;
+  assert.equal(room.members.length, 2, 'sala não pode desaparecer com desligação temporária');
+  assert.equal(room.members.find((m: any) => m.id === hostId).isHost, true, 'host mantém-se após desligação temporária');
+  assert.equal(room.members.find((m: any) => m.id === guestId).isHost, false);
+
+  // Volta com socket novo e clica INICIAR antes de qualquer room:join:
+  // token válido revincula e a partida arranca para os dois.
+  const host2 = connect();
+  await waitEvent(host2, 'connect');
+  const startedHost = waitEvent(host2, 'room:started');
+  const startedGuest = waitEvent(guestSocket, 'room:started');
+  host2.emit('room:start', { code, memberId: hostId, memberToken: hostToken });
+  assert.equal((await startedHost).status, 'playing');
+  assert.equal((await startedGuest).status, 'playing');
+  room = (await api(`/api/rooms/${code}`)).json;
+  assert.equal(room.status, 'playing');
+  host2.disconnect();
+  guestSocket.disconnect();
+});

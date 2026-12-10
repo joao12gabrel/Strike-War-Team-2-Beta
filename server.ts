@@ -51,6 +51,8 @@ interface ServerMember extends RoomMemberState {
   lastRespawnAt?: number;
   diedAt?: number;
   joinedAt: number;
+  /** Última vez que o socket deste membro desligou (graça de reconexão). */
+  disconnectedAt?: number;
   /** Orçamento de movimento (m): enche a 12 m/s, teto 3 m. */
   moveBudget?: number;
 }
@@ -334,7 +336,7 @@ function serializeRoom(room: ServerRoom): RoomLobbyState {
     redScore: room.redScore,
     timeRemainingSec: room.timeRemainingSec,
     members: room.members.map(
-      ({ tokenHash: _token, lastStateAt: _a, lastRespawnAt: _b, diedAt: _c, joinedAt: _d, moveBudget: _e, ...m }) => m,
+      ({ tokenHash: _token, lastStateAt: _a, lastRespawnAt: _b, diedAt: _c, joinedAt: _d, disconnectedAt: _f, moveBudget: _e, ...m }) => m,
     ),
   };
 }
@@ -647,15 +649,20 @@ setInterval(function(){if(tokenEl.value)load();},30000);
   }
 
   // Expira salas sem ninguém ligado há mais de 10 minutos (vazias ou em espera)
-  // e liberta lugares de fantasmas do lobby: quem entrou por REST e nunca
-  // ligou o socket em 3 minutos não fica a ocupar um lugar 4v4 para sempre.
+  // e liberta lugares de fantasmas do lobby. A graça conta desde a última
+  // desligação (ou da entrada, se nunca ligou), NÃO desde a entrada: antes,
+  // quem esperava >3 min no lobby e trocava de app/separador (socket cai)
+  // era removido na limpeza seguinte e a sala apagada — ao voltar e clicar
+  // INICIAR, "Sala não encontrada."
   setInterval(() => {
     const now = Date.now();
     for (const room of [...rooms.values()]) {
       if (pruneJoinRequests(room)) emitJoinRequests(room);
       if (room.status === 'waiting') {
         const before = room.members.length;
-        room.members = room.members.filter((m) => m.connected || now - m.joinedAt < 3 * 60_000);
+        room.members = room.members.filter(
+          (m) => m.connected || now - Math.max(m.joinedAt, m.disconnectedAt ?? 0) < ROOM_IDLE_MS,
+        );
         if (room.members.length !== before && room.members.length > 0) {
           if (!room.members.some((m) => m.isHost)) {
             (room.members.find((m) => m.connected) ?? room.members[0]).isHost = true;
@@ -1143,12 +1150,18 @@ setInterval(function(){if(tokenEl.value)load();},30000);
         const idx = room.members.findIndex((m) => m.id === boundMemberId);
         if (idx !== -1) {
           const wasHost = room.members[idx].isHost;
-          if (removeIfWaiting && room.status === 'waiting') {
+          const removed = removeIfWaiting && room.status === 'waiting';
+          if (removed) {
             room.members.splice(idx, 1);
           } else {
             room.members[idx].connected = false;
+            room.members[idx].disconnectedAt = Date.now();
           }
-          if (wasHost && room.members.length > 0) {
+          // Desligação temporária (trocar de app, separador em fundo) NÃO
+          // transfere o anfitrião: ele volta dentro da graça e continua a
+          // poder iniciar. Só saída explícita/remoção transfere já; se o
+          // anfitrião nunca voltar, a limpeza transfere ao expirar.
+          if (wasHost && removed && room.members.length > 0) {
             for (const m of room.members) m.isHost = false; // nunca dois hosts
             const nextHost = room.members.find((m) => m.connected) ?? room.members[0];
             nextHost.isHost = true;
@@ -1199,6 +1212,7 @@ setInterval(function(){if(tokenEl.value)load();},30000);
       boundRoomCode = normalized;
       boundMemberId = memberId;
       member.connected = true;
+      member.disconnectedAt = undefined;
       room.lastActivityAt = Date.now();
       socket.join(normalized);
       const key = `${normalized}:${memberId}`;
@@ -1264,13 +1278,42 @@ setInterval(function(){if(tokenEl.value)load();},30000);
       emitJoinRequests(room);
     });
 
-    socket.on('room:start', (rawPayload) => { const { code, memberId } = (rawPayload ?? {}) as any;
+    socket.on('room:start', (rawPayload) => { const { code, memberId, memberToken } = (rawPayload ?? {}) as any;
       if (rateLimited(`lobby:${boundRoomCode}:${boundMemberId}`, 30, 10_000)) return;
-      const room = rooms.get(String(code || '').trim().toUpperCase());
-      if (!room || room.code !== boundRoomCode || memberId !== boundMemberId) return;
-      if (room.status === 'playing') return;
+      const normalized = String(code || '').trim().toUpperCase();
+      const room = rooms.get(normalized);
+      if (!room) {
+        socket.emit('room:error', { message: 'Sala não encontrada. Cria uma sala nova.' });
+        return;
+      }
+      // Clique em INICIAR pode chegar antes do room:join da reconexão ser
+      // processado (socket ainda não vinculado). Com token válido, vincular
+      // aqui em vez de falhar em silêncio.
+      if (room.code !== boundRoomCode || memberId !== boundMemberId) {
+        const member = room.members.find((m) => m.id === memberId);
+        if (!member || !tokenMatches(memberToken, member.tokenHash)) {
+          socket.emit('room:error', { message: 'Ligação à sala perdida. Volta a entrar na sala.' });
+          return;
+        }
+        if (boundRoomCode) leaveCurrentRoom(true);
+        boundRoomCode = normalized;
+        boundMemberId = memberId;
+        member.connected = true;
+        member.disconnectedAt = undefined;
+        socket.join(normalized);
+        const key = `${normalized}:${memberId}`;
+        if (!memberSockets.has(key)) memberSockets.set(key, new Set());
+        memberSockets.get(key)!.add(socket.id);
+      }
+      if (room.status === 'playing') {
+        socket.emit('room:started', serializeRoom(room));
+        return;
+      }
       const host = room.members.find((m) => m.id === memberId && m.isHost);
-      if (!host) return;
+      if (!host) {
+        socket.emit('room:error', { message: 'Só o anfitrião pode iniciar a partida.' });
+        return;
+      }
       room.lastActivityAt = Date.now();
       startRoomMatch(room);
     });

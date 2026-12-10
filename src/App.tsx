@@ -1098,9 +1098,33 @@ export default function App() {
     socketTransportRef.current?.setVisibility(visibility);
   };
 
-  const handleStartRoomMatch = () => {
-    if (!room || !roomMemberId) return;
-    socketTransportRef.current?.startMatch();
+  const handleStartRoomMatch = async () => {
+    if (!room || !roomMemberId || !roomMemberToken) return;
+    setRoomBusy(true);
+    setRoomError(null);
+    try {
+      // REST primeiro: não depende do socket estar vinculado neste instante
+      // (reconexão após trocar de app fazia o clique falhar em silêncio).
+      const res = await fetch(`/api/rooms/${encodeURIComponent(room.code)}/start`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ memberId: roomMemberId, memberToken: roomMemberToken }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Não foi possível iniciar a partida.');
+      if (data.room) {
+        setRoom(data.room);
+        if (data.room.status === 'playing' && phaseRef.current !== 'playing') {
+          launchOnlineRef.current(data.room);
+        }
+      }
+    } catch (err) {
+      // Fallback por socket (ex.: REST falhou mas o socket está vivo).
+      socketTransportRef.current?.startMatch();
+      setRoomError(err instanceof Error ? err.message : 'Não foi possível iniciar a partida.');
+    } finally {
+      setRoomBusy(false);
+    }
   };
 
   const handleLeaveRoom = () => {
