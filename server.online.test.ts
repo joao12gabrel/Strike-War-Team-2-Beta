@@ -87,7 +87,7 @@ test('sala 4v4: criar, entrar, iniciar e sincronizar', async () => {
   assert.equal(created.status, 200);
   const code: string = created.json.room.code;
   const hostId: string = created.json.memberId;
-  assert.match(code, /^SWT-[A-Z0-9]{4}$/);
+  assert.match(code, /^SWT-[A-Z0-9]{6}$/);
   assert.ok(hostId.length >= 20, `memberId deve ter entropia forte, tem ${hostId.length} chars`);
 
   const hostToken: string = created.json.memberToken;

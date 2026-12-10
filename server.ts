@@ -118,7 +118,7 @@ const VALID_FACTIONS: Record<FactionId, true> = { humanos: true, cyborgs: true, 
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function generateRoomCode(): string {
   let suffix = '';
-  for (let i = 0; i < 4; i++) suffix += ROOM_CODE_CHARS[randomInt(ROOM_CODE_CHARS.length)];
+  for (let i = 0; i < 6; i++) suffix += ROOM_CODE_CHARS[randomInt(ROOM_CODE_CHARS.length)];
   return `SWT-${suffix}`;
 }
 
@@ -437,7 +437,7 @@ async function startServer() {
       'content-security-policy',
       [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline'",
+        "script-src 'self'",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' data: https://fonts.gstatic.com",
         "img-src 'self' data: blob:",
@@ -1801,7 +1801,9 @@ setInterval(function(){if(tokenEl.value)load();},30000);
   });
 
   // 3. Gemini Decision 1 Tactical Match Evaluation Endpoint
-  app.post('/api/tactical-review', httpRateLimit(5, 60_000), async (req, res) => {
+  app.post('/api/tactical-review', httpRateLimit(3, 60_000), async (req, res) => {
+    // Teto global: protege quota/custo Gemini contra abuso distribuído.
+    if (rateLimited('tactical-review:global', 30, 60 * 60_000)) { res.status(429).json({ error: 'Avaliação temporariamente indisponível.' }); return; }
     try {
       const summary = req.body as MatchSummary;
       const numericFields = [
@@ -1820,7 +1822,7 @@ setInterval(function(){if(tokenEl.value)load();},30000);
         !summary ||
         !['blue', 'red', 'draw'].includes(summary.winner) ||
         !VALID_DIFFICULTIES.has(summary.difficulty) ||
-        !numericFields.every((n) => isFiniteNum(n) && n >= 0 && n <= 100_000) ||
+        !numericFields.every((n) => isFiniteNum(n) && n >= 0 && n <= 100_000) || summary.playerKills > 500 || summary.playerDeaths > 500 || summary.blueScore > 40 || summary.redScore > 40 || summary.durationSec > 3600 ||
         summary.playerShotsHit > summary.playerShotsFired
       ) {
         res.status(400).json({ error: 'Dados da partida inválidos.' });

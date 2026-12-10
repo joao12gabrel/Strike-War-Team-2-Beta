@@ -180,13 +180,13 @@ export const FriendsLobbyModal: React.FC<FriendsLobbyModalProps> = ({
               <div>
                 <h3 className="font-display text-xl font-bold text-white">ENTRAR POR CÓDIGO</h3>
                 <p className="text-xs text-slate-400 mt-1">
-                  Insere o código da sala (ex: SWT-4821) enviado pelo teu amigo.
+                  Insere o código da sala (ex: SWT-4821K7) enviado pelo teu amigo.
                 </p>
                 <input
                   type="text"
                   value={joinCode}
                   onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                  placeholder="SWT-XXXX"
+                  placeholder="SWT-XXXXXX"
                   maxLength={10}
                   aria-label="Código da sala"
                   className="mt-3 w-full rounded-lg bg-[#0c1018] border border-white/15 px-3 py-2.5 font-mono-hud text-sm font-bold tracking-widest text-white uppercase focus:outline-none focus:border-amber-400"
