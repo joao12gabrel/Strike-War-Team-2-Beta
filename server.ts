@@ -452,6 +452,10 @@ async function startServer() {
       res.setHeader('strict-transport-security', 'max-age=31536000; includeSubDomains');
     }
     if (req.path.startsWith('/api/')) res.setHeader('cache-control', 'no-store');
+    if (req.path === '/admin/stats') {
+      res.setHeader('x-frame-options', 'DENY');
+      res.setHeader('content-security-policy', "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+    }
     // CORS só para origens configuradas/mesma origem/localhost; sem
     // Access-Control-Allow-Origin, browsers externos não lêem a API.
     const origin = req.headers.origin;
@@ -1943,7 +1947,13 @@ setInterval(function(){if(tokenEl.value)load();},30000);
         },
       }),
     );
-    app.get('*', (_req, res) => {
+    app.get('*', (req, res) => {
+      // Nunca servir SPA 200 para dotfiles/código/config: não vaza conteúdo,
+      // mas evita confundir scanners e esconder 404 reais.
+      if (/(^|\/)\.[^/]+|\.(?:ts|tsx|js|mjs|json|ya?ml|env|lock)$/i.test(req.path)) {
+        res.status(404).type('text').send('Não encontrado.');
+        return;
+      }
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
